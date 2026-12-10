@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JavaScript Calculator</title>
+
+    <style>
+        body {
+            background: #e0f2f1;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            color: #134e4a;
+            margin-top: 40px;
+        }
+
+        .calculator {
+            background: #1e293b;
+            width: 320px;
+            max-width: 85%;
+            margin: 30px auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px #0003;
+        }
+
+        #display {
+            width: 100%;
+            height: 70px;
+            box-sizing: border-box;
+            background: #334155;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 30px;
+            text-align: right;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            height: 60px;
+            border: none;
+            border-radius: 8px;
+            background: #475569;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        .operator {
+            background: #0d9488;
+        }
+
+        .clear {
+            background: #dc2626;
+        }
+
+        .equal {
+            background: #14b8a6;
+            grid-row: span 2;
+            height: 130px;
+        }
+
+        .zero {
+            grid-column: span 2;
+        }
+
+        footer {
+            color: #134e4a;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>JavaScript Calculator</h1>
+
+<div class="calculator">
+
+    <input type="text" id="display"
+           placeholder="0" readonly>
+
+    <div class="buttons">
+
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button onclick="deleteLast()">DEL</button>
+        <button class="operator" onclick="append('/')">÷</button>
+        <button class="operator" onclick="append('*')">×</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button class="operator" onclick="append('-')">−</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button class="operator" onclick="append('+')">+</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button class="equal" onclick="calculate()">=</button>
+
+        <button class="zero" onclick="append('0')">0</button>
+        <button onclick="append('.')">.</button>
+
+    </div>
+</div>
+
+<footer>
+    <h3>JAIHARIKUMAR S</h3>
+    <p>26013148</p>
+</footer>
+
+<script>
+    const display = document.getElementById("display");
+
+    function append(value) {
+        if (display.value === "Error") {
+            display.value = "";
+        }
+
+        display.value += value;
+    }
+
+    function clearDisplay() {
+        display.value = "";
+    }
+
+    function deleteLast() {
+        display.value = display.value.slice(0, -1);
+    }
+
+    function calculate() {
+        try {
+            let expression = display.value;
+
+            if (!/^[0-9+\-*/.]+$/.test(expression) ||
+                expression.includes("**") ||
+                expression.includes("//")) {
+                throw new Error();
+            }
+
+            let result = eval(expression);
+
+            if (Number.isFinite(result)) {
+                display.value = Number(result.toPrecision(12));
+            } else {
+                display.value = "Error";
+            }
+        } catch {
+            display.value = "Error";
+        }
+    }
+</script>
+
+</body>
+</html>
